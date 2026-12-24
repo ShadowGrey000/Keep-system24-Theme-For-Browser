@@ -18,6 +18,7 @@
     label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0; }
     input { width:17px; height:17px; margin:0; accent-color:var(--accent); }
     select { padding:6px 8px; border:1px solid var(--line); border-radius:0; background:var(--panel); color:var(--text); font:inherit; }
+    label:has(:disabled) { color:var(--dim); }
     fieldset { margin:12px 0; padding:2px 12px; border:1px solid var(--line); }
     legend { padding:0 6px; color:var(--dim); }
     summary { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--dim); cursor:pointer; }
@@ -36,6 +37,7 @@
   <fieldset id="hud" hidden><legend>HUD</legend>
     <label><span>Accent</span><select id="accent"><option value="cyan">Cyan</option><option value="red">Red</option><option value="green">Green</option><option value="purple">Purple</option><option value="amber">Amber</option></select></label>
     <label><span>Moving background</span><input id="motion" type="checkbox"></label>
+    <label><span>Keep moving when unfocused</span><input id="unfocused" type="checkbox"></label>
     <label><span>Accent cursor and trail</span><input id="cursor" type="checkbox"></label>
   </fieldset>
   <details><summary>Diagnostics</summary>

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Keep // system24",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "A terminal-style theme for Google Keep with a title-only view, two styles, and five accent colors.",
   "permissions": ["activeTab", "storage"],
   "content_scripts": [

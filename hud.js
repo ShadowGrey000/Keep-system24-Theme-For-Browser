@@ -27,12 +27,12 @@
 
   // Light beams and drifting particles. Every drawing repaints the full window, so
   // it is limited to 30 a second, holds still while the page scrolls, and stops
-  // while the window is not focused.
+  // while the page is out of sight or, if that setting is off, not focused.
   const SCENE_MS = 1000 / 30;
   const backdrop = layer("div", "data-k24-backdrop");
   const scene = layer("canvas");
   backdrop.append(scene);
-  let sceneTimer = 0, lastTime = 0, lastScroll = -1000;
+  let sceneTimer = 0, sceneFrame = 0, lastTime = 0, lastScroll = -1000;
   // The wallpaper is centered and scaled to cover, like CSS background-size.
   function gridLine(size, imageSize) {
     const scale = Math.max(innerWidth / WALLPAPER.width, innerHeight / WALLPAPER.height);
@@ -54,12 +54,13 @@
       vx: (Math.random() - 0.5) * 0.35, vy: -0.15 - Math.random() * 0.4, size: 1.2 + Math.random() * 1.8, phase: Math.random() * 6.28 }));
   }
   function queueScene() {
-    sceneTimer = setTimeout(() => requestAnimationFrame(drawScene), SCENE_MS);
+    sceneTimer = setTimeout(() => { sceneFrame = requestAnimationFrame(drawScene); }, SCENE_MS);
   }
   function drawScene(time) {
-    if (!sceneTimer) return;
     queueScene();
-    if (time - lastScroll < 200) return;
+    if (time - lastScroll >= 200) paint(time);
+  }
+  function paint(time) {
     const step = Math.max(0, Math.min(3, (time - lastTime) / 16.7));
     lastTime = time;
     const context = fit(scene, 1);
@@ -134,11 +135,16 @@
     place(backdrop, active);
     place(trail, active && root.hasAttribute("data-k24-cursor") && !reducedMotion.matches);
     scene.hidden = !animate;
-    const running = animate && document.hasFocus();
+    const visible = animate && !document.hidden;
+    const running = visible && (root.hasAttribute("data-k24-unfocused") || document.hasFocus());
     backdrop.toggleAttribute("data-paused", !running);
-    if (!running) { clearTimeout(sceneTimer); sceneTimer = 0; }
-    else if (!sceneTimer) {
-      if (!beams.length) populate();
+    if (visible && !beams.length) populate();
+    if (!running) {
+      // A hidden page holds its next frame back; left alone, it would start a second loop.
+      clearTimeout(sceneTimer); cancelAnimationFrame(sceneFrame); sceneTimer = 0;
+      // Hold a still frame, so the lights are there and in the current accent.
+      if (visible) { lastTime = performance.now(); paint(lastTime); }
+    } else if (!sceneTimer) {
       lastTime = performance.now();
       queueScene();
     }
@@ -153,11 +159,12 @@
     sync();
   }
   new MutationObserver(restyle).observe(root, { attributes: true,
-    attributeFilter: ["data-k24-style", "data-k24-accent", "data-k24-motion", "data-k24-cursor"] });
+    attributeFilter: ["data-k24-style", "data-k24-accent", "data-k24-motion", "data-k24-unfocused", "data-k24-cursor"] });
   addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true, capture: true });
   addEventListener("focus", sync);
   addEventListener("blur", sync);
-  addEventListener("resize", () => { if (beams.length) populate(); });
+  document.addEventListener("visibilitychange", sync);
+  addEventListener("resize", () => { if (beams.length) { populate(); sync(); } });
   reducedMotion.addEventListener("change", sync);
   restyle();
 })();

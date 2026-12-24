@@ -2,6 +2,12 @@
 
 2.2.0 is the first version published on GitHub. Earlier versions are listed for reference.
 
+## 2.2.1
+
+- The HUD background now keeps moving while Keep is visible but another window is focused. It still stops when you switch tabs or minimize the window, and holds still while you scroll.
+- Added **Keep moving when unfocused** to the popup. Turn it off to pause the background whenever Keep isn't focused, as 2.2.0 did.
+- With that setting off, the light beams now appear even if Keep loads unfocused, and follow accent changes while paused.
+
 ## 2.2.0
 
 - Much less lag with many notes. The theme now examines only the part of the page that changed, instead of rescanning every note each time. On a test page with 200 notes, a small page change went from about 23 ms of work to about 0.1 ms.

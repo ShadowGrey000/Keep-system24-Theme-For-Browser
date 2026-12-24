@@ -19,7 +19,7 @@ The previews show the real extension on a demo page with sample notes, not a liv
 
 ## Install
 
-1. Download `Keep-system24-2.2.0.zip` from the [latest release](https://github.com/ShadowGrey000/Keep-system24-Theme-For-Browser/releases/latest) and extract it.
+1. Download `Keep-system24-2.2.1.zip` from the [latest release](https://github.com/ShadowGrey000/Keep-system24-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `Keep-system24` folder.
 4. Refresh your Google Keep tab.
@@ -33,7 +33,7 @@ Click the extension icon. Changes apply to open Keep tabs right away.
 - **Titles only until hover** (on by default): every note is blurred with just its title in the middle, and goes back to normal under the cursor. Notes without a title show `[ untitled ]`. A note also clears when you reach it with the keyboard or while its menu is open. Notes you open are never blurred.
 - **Theme:** *Classic* is the flat, neutral system24 look. *HUD* matches [shadowgrey000.vercel.app](https://shadowgrey000.vercel.app/), with see-through cards over a grid, moving light beams, corner brackets, and an accent cursor with a trail.
 - **Accent** (HUD): cyan, red, green, purple, or amber.
-- **HUD effects:** turn the moving background or the accent cursor off separately.
+- **HUD effects:** turn the moving background or the accent cursor off separately. **Keep moving when unfocused** (on by default) keeps the background going while you work in another window; turn it off to save power.
 
 The colors you give notes stay visible as subtle tints, and Keep still decides where every note goes.
 
@@ -41,9 +41,9 @@ The colors you give notes stay visible as subtle tints, and Keep still decides w
 
 - **Keep looks unstyled or broken after an update.** Google changes Keep's page now and then. Check for a newer version here, then [open an issue](https://github.com/ShadowGrey000/Keep-system24-Theme-For-Browser/issues). **Diagnostics** in the popup creates a layout report you can paste there. It leaves out note text, links, IDs, and attachment addresses.
 - **A note with a title shows `[ untitled ]`.** That's a bug: please report it the same way.
-- **It feels slow.** Turn off **Moving background** first, then **Accent cursor and trail**.
+- **It feels slow.** Turn off **Keep moving when unfocused** if it slows down other apps. Otherwise turn off **Moving background** first, then **Accent cursor and trail**.
 - **The font is different.** The theme uses fonts installed on your computer: Cascadia Mono, DM Mono, Consolas, or another monospace font. Cascadia Mono comes with Windows 11.
-- **The background doesn't move.** It pauses while the window isn't focused or you're scrolling, and stays off if your system is set to reduce motion.
+- **The background doesn't move.** It pauses while you're scrolling or Keep is out of sight. It also pauses when another window is focused if **Keep moving when unfocused** is off, and stays off if your system is set to reduce motion.
 
 The title-only view keeps notes from being read over your shoulder. It isn't a lock: the text is still on the page, and anyone at your computer can hover a note.
 
@@ -53,7 +53,7 @@ The extension runs only on `https://keep.google.com/*`. It asks for `storage`, f
 
 ## What has been tested
 
-Version 2.2.0 was checked in Chrome on demo pages built with Keep's page structure: both styles, every accent, every setting, and adding, recoloring, opening, editing, and closing notes. It has not been checked in a signed-in Keep account.
+Version 2.2.1 was checked in Chrome on demo pages built with Keep's page structure: both styles, every accent, every setting, and adding, recoloring, opening, editing, and closing notes. It has not been checked in a signed-in Keep account.
 
 Run the repository checks with `node verify.mjs`.
 

@@ -1,6 +1,6 @@
 const report = document.querySelector('#report');
 const status = document.querySelector('#status');
-const inputs = ['titles', 'style', 'accent', 'motion', 'cursor'].map(id => document.getElementById(id));
+const inputs = ['titles', 'style', 'accent', 'motion', 'unfocused', 'cursor'].map(id => document.getElementById(id));
 let settings = K24.defaults;
 function render() {
   for (const input of inputs) {
@@ -8,6 +8,7 @@ function render() {
     else input.value = settings[input.id];
   }
   document.querySelector('#hud').hidden = settings.style !== 'hud';
+  document.querySelector('#unfocused').disabled = !settings.motion;
   K24.apply(document.documentElement, settings);
 }
 chrome.storage.local.get(K24.key).then(values => {
