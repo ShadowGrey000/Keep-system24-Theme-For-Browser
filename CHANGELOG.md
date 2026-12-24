@@ -2,6 +2,11 @@
 
 2.2.0 is the first version published on GitHub. Earlier versions are listed for reference.
 
+## 2.2.2
+
+- The HUD background now moves at your display's refresh rate instead of being limited to 30 frames a second, and its glows drift smoothly instead of in small steps. This uses more GPU while it's moving.
+- The background no longer freezes while you scroll.
+
 ## 2.2.1
 
 - The HUD background now keeps moving while Keep is visible but another window is focused. It still stops when you switch tabs or minimize the window, and holds still while you scroll.

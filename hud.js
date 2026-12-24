@@ -25,14 +25,13 @@
     return context;
   }
 
-  // Light beams and drifting particles. Every drawing repaints the full window, so
-  // it is limited to 30 a second, holds still while the page scrolls, and stops
-  // while the page is out of sight or, if that setting is off, not focused.
-  const SCENE_MS = 1000 / 30;
+  // Light beams and drifting particles, drawn at the display's refresh rate. Every
+  // drawing repaints the full window, so it stops while the page is out of sight or,
+  // if that setting is off, not focused.
   const backdrop = layer("div", "data-k24-backdrop");
   const scene = layer("canvas");
   backdrop.append(scene);
-  let sceneTimer = 0, sceneFrame = 0, lastTime = 0, lastScroll = -1000;
+  let sceneFrame = 0, lastTime = 0;
   // The wallpaper is centered and scaled to cover, like CSS background-size.
   function gridLine(size, imageSize) {
     const scale = Math.max(innerWidth / WALLPAPER.width, innerHeight / WALLPAPER.height);
@@ -53,12 +52,9 @@
     particles = Array.from({ length: 36 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight,
       vx: (Math.random() - 0.5) * 0.35, vy: -0.15 - Math.random() * 0.4, size: 1.2 + Math.random() * 1.8, phase: Math.random() * 6.28 }));
   }
-  function queueScene() {
-    sceneTimer = setTimeout(() => { sceneFrame = requestAnimationFrame(drawScene); }, SCENE_MS);
-  }
   function drawScene(time) {
-    queueScene();
-    if (time - lastScroll >= 200) paint(time);
+    sceneFrame = requestAnimationFrame(drawScene);
+    paint(time);
   }
   function paint(time) {
     const step = Math.max(0, Math.min(3, (time - lastTime) / 16.7));
@@ -141,12 +137,12 @@
     if (visible && !beams.length) populate();
     if (!running) {
       // A hidden page holds its next frame back; left alone, it would start a second loop.
-      clearTimeout(sceneTimer); cancelAnimationFrame(sceneFrame); sceneTimer = 0;
+      cancelAnimationFrame(sceneFrame); sceneFrame = 0;
       // Hold a still frame, so the lights are there and in the current accent.
       if (visible) { lastTime = performance.now(); paint(lastTime); }
-    } else if (!sceneTimer) {
+    } else if (!sceneFrame) {
       lastTime = performance.now();
-      queueScene();
+      sceneFrame = requestAnimationFrame(drawScene);
     }
   }
   function restyle() {
@@ -160,7 +156,6 @@
   }
   new MutationObserver(restyle).observe(root, { attributes: true,
     attributeFilter: ["data-k24-style", "data-k24-accent", "data-k24-motion", "data-k24-unfocused", "data-k24-cursor"] });
-  addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true, capture: true });
   addEventListener("focus", sync);
   addEventListener("blur", sync);
   document.addEventListener("visibilitychange", sync);

@@ -62,10 +62,8 @@ html[data-k24-style="hud"][data-k24-accent="amber"] {
 [data-k24-backdrop]::before { top: -15%; left: -8%; }
 [data-k24-backdrop]::after { bottom: -25%; right: -10%; }
 [data-k24-backdrop] canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* Drawn in small steps: the glow is too soft and slow for them to show, and a
-   smooth animation would redraw the full window at the display's refresh rate. */
-html[data-k24-motion] [data-k24-backdrop]::before { animation: k24-drift-a 17s steps(50) infinite alternate; }
-html[data-k24-motion] [data-k24-backdrop]::after { animation: k24-drift-b 21s steps(50) infinite alternate; }
+html[data-k24-motion] [data-k24-backdrop]::before { animation: k24-drift-a 17s ease-in-out infinite alternate; }
+html[data-k24-motion] [data-k24-backdrop]::after { animation: k24-drift-b 21s ease-in-out infinite alternate; }
 html[data-k24-motion] [data-k24-backdrop][data-paused]::before,
 html[data-k24-motion] [data-k24-backdrop][data-paused]::after { animation-play-state: paused; }
 @keyframes k24-drift-a {
