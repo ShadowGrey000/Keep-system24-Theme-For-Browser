@@ -19,23 +19,21 @@ The previews show the real extension on a demo page with sample notes, not a liv
 
 ## Install
 
-### One-command installation
+### One command
 
-This downloads v2.2.2, checks its SHA-256 hash and extracts it into `Keep-system24-v2.2.2` in your home folder. It stops if that folder already exists.
-
-**Windows PowerShell**
+Windows, in PowerShell:
 
 ```powershell
-& { $ErrorActionPreference="Stop"; $d="$HOME/Keep-system24-v2.2.2"; $z=[IO.Path]::GetTempFileName(); try { curl.exe -fLsS "https://github.com/ShadowGrey000/Keep-system24-Theme-For-Browser/releases/download/v2.2.2/Keep-system24-2.2.2.zip" -o $z; if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $z).Hash -ne "322b660469fcd464d2e948f9579e40b6a192ca774daa771b4b53074e1e5d75bf") { throw "Download or checksum failed" }; New-Item -ItemType Directory -Path $d | Out-Null; tar.exe -xf $z -C $d; if ($LASTEXITCODE) { throw "Extraction failed" }; Invoke-Item -LiteralPath "$d/Keep-system24" } finally { Remove-Item -LiteralPath $z } }
+irm https://raw.githubusercontent.com/ShadowGrey000/Keep-system24-Theme-For-Browser/main/install.ps1 | iex
 ```
 
-**macOS or Linux**
+macOS and Linux, in a terminal:
 
 ```sh
-(set -e; d="$HOME/Keep-system24-v2.2.2"; z=$(mktemp); trap 'rm -f "$z"' EXIT; curl -fsSL "https://github.com/ShadowGrey000/Keep-system24-Theme-For-Browser/releases/download/v2.2.2/Keep-system24-2.2.2.zip" -o "$z"; (if command -v sha256sum >/dev/null; then sha256sum "$z"; else shasum -a 256 "$z"; fi) | grep -qi "^322b660469fcd464d2e948f9579e40b6a192ca774daa771b4b53074e1e5d75bf " || { echo "Checksum failed" >&2; exit 1; }; mkdir "$d"; if command -v unzip >/dev/null; then unzip -q "$z" -d "$d"; else python3 -m zipfile -e "$z" "$d"; fi; echo "$d/Keep-system24")
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/Keep-system24-Theme-For-Browser/main/install.sh | sh
 ```
 
-Continue with step 2 below. Keep the extension folder in place after loading it.
+It downloads the latest release into a `Keep-system24` folder in your home folder and checks that the file is intact. Then it shows the steps your browser needs you to do by hand, which are steps 2 to 4 below. Run it again to update. Your settings are kept.
 
 ### Manual download and browser setup
 
@@ -45,6 +43,20 @@ Continue with step 2 below. Keep the extension folder in place after loading it.
 4. Refresh your Google Keep tab.
 
 **To update:** replace the files in that folder with the new ones, click the reload icon on the extension's card, and refresh Keep. Your settings are kept.
+
+**Uninstall** on Windows:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ShadowGrey000/Keep-system24-Theme-For-Browser/main/install.ps1))) -Uninstall
+```
+
+On macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/Keep-system24-Theme-For-Browser/main/install.sh | sh -s -- --uninstall
+```
+
+Then click **Remove** on its card in `chrome://extensions`.
 
 ## Settings
 
